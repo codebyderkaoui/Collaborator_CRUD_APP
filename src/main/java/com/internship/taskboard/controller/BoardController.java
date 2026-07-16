@@ -1,7 +1,8 @@
 package com.internship.taskboard.controller;
 
 import com.internship.taskboard.model.Board;
-import com.internship.taskboard.repository.BoardRepository;
+import com.internship.taskboard.service.BoardService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -9,35 +10,34 @@ import java.util.List;
 @RestController
 @RequestMapping("/boards")
 public class BoardController {
-    private final BoardRepository boardRepository;
+    private final BoardService boardService;
 
-    public BoardController(BoardRepository boardRepository) {
-        this.boardRepository = boardRepository;
+    public BoardController(BoardService boardService) {
+        this.boardService = boardService;
     }
 
     @GetMapping
     public List<Board> getAllBoards() {
-        return boardRepository.findAll();
+        return boardService.getAllBoards();
     }
 
     @GetMapping("/{id}")
     public Board getBoard(@PathVariable Long id) {
-        return boardRepository.findById(id).orElseThrow(() -> new RuntimeException("Board not found"));
+        return boardService.getBoardById(id);
     }
 
     @PutMapping("/{id}")
-    public Board updateBoard(@PathVariable Long id, @RequestBody Board updatedBoard) {
-        Board board = boardRepository.findById(id).orElseThrow(() -> new RuntimeException("Board not found"));
-        board.setName(updatedBoard.getName());
-        return boardRepository.save(board);
+    public Board updateBoard(@PathVariable Long id,@Valid @RequestBody Board updatedBoard) {
+        return boardService.updateBoard(id, updatedBoard);
     }
+
     @PostMapping
     public Board createBoard(@RequestBody Board board) {
-        return boardRepository.save(board);
+        return boardService.createBoard(board);
     }
 
     @DeleteMapping("/{id}")
     public void deleteBoard(@PathVariable Long id) {
-        boardRepository.deleteById(id);
+        boardService.deleteBoardById(id);
     }
 }
