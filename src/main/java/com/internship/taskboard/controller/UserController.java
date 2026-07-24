@@ -1,5 +1,6 @@
 package com.internship.taskboard.controller;
 
+import com.internship.taskboard.dto.UserUpdateRequest;
 import com.internship.taskboard.model.User;
 import com.internship.taskboard.service.UserService;
 import jakarta.validation.Valid;
@@ -27,9 +28,10 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public User updateUser(@PathVariable Long id,@Valid @RequestBody User updatedUser) {
+    public User updateUser(@PathVariable Long id, @RequestBody UserUpdateRequest updatedUser) {
         return userService.updateUser(id, updatedUser);
     }
+
     @PostMapping
     public User createUser(@Valid @RequestBody User user) {
         return userService.createUser(user);
